@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Де коза ходить, там жито родить</title>
+<meta name="description" content="Новорічна листівка: проведи козу засніженим полем і подивись, що виросте.">
+<meta property="og:title" content="Вам новорічна листівка">
+<meta property="og:description" content="Проведіть козу засніженим полем і подивіться, що виросте.">
+<meta property="og:url" content="https://valentiteach.github.io/koza-greeting-2027/">
+<meta property="og:image" content="https://valentiteach.github.io/koza-greeting-2027/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#d9261c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23d9261c'/><path d='M16 27V9M16 13l-5-4M16 13l5-4M16 18l-5-4M16 18l5-4M16 23l-5-4M16 23l5-4' stroke='%23ffc12e' stroke-width='3' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="koza.css">
+</head>
+<body>
+<header class="bar">
+  <span></span>
+  <button class="link" id="sound" type="button">Вимкнути звук</button>
+</header>
+
+<h1 id="verse">Де коза ходить, <br>там жито родить</h1>
+
+<canvas id="stage" tabindex="0" aria-label="Засніжене поле з козою. Ведіть козу стрілками, пробіл — стрибок."></canvas>
+
+<div id="intro">
+  <p>Ведіть козу полем, доки не зійде все жито</p>
+  <button class="link" id="skip" type="button">Одразу до привітання</button>
+</div>
+
+<section id="greet" hidden aria-label="Привітання">
+  <h2 data-greeting="З Новим 2027 роком!"></h2>
+  <p>Хай родить усе: робота, дружба, сад і нові плани. Хай у хаті буде тепло, на столі повно, а поруч свої.</p>
+  <p class="sign" data-sign hidden></p>
+  <p class="fact">За східним календарем 2027-й — рік Кози. А у нас її на Щедрий вечір водять від хати до хати, щоб добре вродило.</p>
+  <div class="row">
+    <button class="btn" id="share" type="button">Підписати й надіслати</button>
+    <button class="btn ghost" id="again" type="button">Ще раз</button>
+  </div>
+</section>
+
+<script type="module" src="koza.js"></script>
+</body>
+</html>

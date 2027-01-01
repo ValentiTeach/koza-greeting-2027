@@ -1,0 +1,89 @@
+/* Плакат: маковий червоний, сніг, жито. Кольори пласкі, без градієнтів. */
+:root {
+  --bg: #d9261c;
+  --ink: #fff;
+  --rye: #ffc12e;
+  --night: #241a3a;
+  --head-font: 'Oi', 'Rockwell Extra Bold', serif;
+  --text-font: 'Podkova', Rockwell, Georgia, serif;
+  --btn-bg: var(--rye);
+  --btn-ink: var(--night);
+  --btn-weight: 700;
+  --btn-radius: .5rem;
+  --focus: #fff;
+  --dialog-bg: #fff;
+  --dialog-ink: var(--night);
+  --dialog-radius: .75rem;
+  --backdrop: rgb(36 26 58 / .7);
+}
+body { font-size: 1.1875rem; font-weight: 500; }
+
+#verse {
+  position: fixed;
+  inset: clamp(3.6rem, 9vh, 5.5rem) 0 auto;
+  text-align: center;
+  font: 400 min(5.9vw, 11.5vh)/1.04 var(--head-font);
+  letter-spacing: -.01em;
+  transition: opacity .7s;
+}
+.sown #verse { opacity: 0; }
+
+#intro {
+  position: fixed;
+  z-index: 3;
+  inset: auto 0 max(1.25rem, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .25rem 2rem;
+  flex-wrap: wrap;
+  text-align: center;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+#intro p {
+  background: var(--night);
+  padding: .55rem 1.1rem;
+  border-radius: .5rem;
+}
+#intro .link { pointer-events: auto; background: var(--bg); padding: .55rem .9rem; border-radius: .5rem; }
+
+#greet {
+  position: fixed;
+  z-index: 3;
+  left: clamp(1.25rem, 5vw, 5rem);
+  top: 50%;
+  width: min(41vw, 35rem);
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity .9s .5s;
+}
+#greet.on { opacity: 1; }
+#greet h2 {
+  font: 400 clamp(2rem, 4.1vw, 4rem)/1.08 var(--head-font);
+  overflow-wrap: anywhere;
+  outline: none;
+  margin-bottom: 1.25rem;
+}
+#greet p { font-size: 1.3125rem; line-height: 1.45; text-wrap: pretty; }
+#greet .sign { margin-top: .6rem; font-size: 1.5rem; font-weight: 700; color: var(--rye); }
+#greet .fact { margin: 1.25rem 0 1.75rem; font-size: 1.0625rem; }
+
+@media (max-aspect-ratio: 9/10) {
+  #verse { font-size: min(11.6vw, 9vh); top: 4.25rem; }
+  #verse br { display: none; }
+  #greet {
+    left: 0; right: 0; top: auto; bottom: 0;
+    width: auto;
+    transform: none;
+    padding: 0 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  }
+  #greet h2 { font-size: clamp(1.5rem, 7.4vw, 3.4rem); margin-bottom: .75rem; }
+  #greet p { font-size: 1.125rem; line-height: 1.35; }
+  #greet .fact { margin: .6rem 0 1rem; font-size: 1rem; }
+  #greet .row { flex-wrap: nowrap; }
+  #greet .btn { flex: 1 1 auto; padding-inline: .6rem; font-size: min(1.1875rem, 4.7vw); white-space: nowrap; }
+}
+.no3d #greet { position: static; transform: none; width: auto; max-width: 38rem; margin: 20vh auto; padding: 0 1.25rem; }
+.no3d #verse, .no3d #again { display: none; }
+@media (max-height: 700px) { #greet .fact { display: none; } #greet .row { margin-top: 1rem; } }
